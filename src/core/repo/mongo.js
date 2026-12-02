@@ -84,7 +84,13 @@ export class MongoRepo {
     return doc?.value ?? 1;
   }
   async bumpRevision() {
-    const doc = await this.c.settings.findOneAndUpdate({ _id: 'revision' }, { $inc: { value: 1 } }, { upsert: true, returnDocument: 'after' });
+    // Pipeline update: a missing document counts as revision 1 (same as getRevision),
+    // so the first bump yields 2 — a plain $inc upsert would start from 0 and return 1.
+    const doc = await this.c.settings.findOneAndUpdate(
+      { _id: 'revision' },
+      [{ $set: { value: { $add: [{ $ifNull: ['$value', 1] }, 1] } } }],
+      { upsert: true, returnDocument: 'after' },
+    );
     return doc?.value ?? 1;
   }
 
