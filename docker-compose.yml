@@ -1,0 +1,25 @@
+# MongoDB + Contentry:  docker compose up --build  →  http://localhost:3000
+# The demo project is seeded automatically on first start (elena@contentry.io / contentry-demo).
+services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    ports: ["3000:3000"]
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+      MONGO_DB: contentry
+      TOKEN_SECRET: ${TOKEN_SECRET:-change-me-to-a-long-random-string}
+    depends_on:
+      mongo: { condition: service_healthy }
+
+volumes:
+  mongo-data:

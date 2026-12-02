@@ -1,0 +1,27 @@
+{
+  "name": "contentry",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:demo": "NEXT_PUBLIC_MODE=demo NEXT_PUBLIC_BASE_PATH=${BASE_PATH:-/demos/contentry} next build",
+    "start": "next start",
+    "seed": "node scripts/seed.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "dataloader": "^2.2.3",
+    "graphql": "^17.1.0",
+    "mongodb": "^7.9.1",
+    "next": "^16.4.6",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "description": "Contentry — headless CMS: Next.js admin, GraphQL API generated from content models, MongoDB",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
